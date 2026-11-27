@@ -42,7 +42,7 @@ pnpm dev
    The app reconfirms amounts / “not” before checking.
 3. **Read the card** — See **Consistent / Potentially different / Not found / Cannot verify**, the **quote + page**, and a plain explanation.
 4. **Commands by voice** — try: *“repeat”*, *“read clause”*, *“explain”*, *“draft clarification”*, *“correct”*, *“next”*, *“clear”*.
-5. **Clarification draft** — Click “draft clarification” to copy a polite note asking the landlord to confirm in writing. BoliGuard does not send it.
+5. **Clarification draft** — Click “draft clarification” to copy/download a polite note asking the landlord to confirm in writing. BoliGuard does not send it. Use **Export session (.txt)** for a full summary (all checks + timer) and **Search clauses** to find any phrase in the agreement by page.
 
 ### Voice commands
 

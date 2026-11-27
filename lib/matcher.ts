@@ -144,9 +144,10 @@ export function extractNumbers(text: string): number[] {
   for (const w of words) {
     if (w in wordMap) found.push(wordMap[w]);
   }
-  // "fifty thousand" -> 50000
-  if (t.includes("fifty thousand")) found.push(50000);
-  if (t.includes("thirty thousand")) found.push(30000);
+  // "fifty thousand" -> 50000 (drop spurious 50 from word map)
+  if (t.includes("fifty thousand")) { found.push(50000); const i=found.indexOf(50); if(i>=0) found.splice(i,1); }
+  if (t.includes("thirty thousand")) { found.push(30000); const i=found.indexOf(30); if(i>=0) found.splice(i,1); }
+  if (t.includes("twenty thousand")) { found.push(20000); const i=found.indexOf(20); if(i>=0) found.splice(i,1); }
 
   return Array.from(new Set(found)).filter((n) => n > 0);
 }
@@ -179,7 +180,7 @@ export function scoreClause(clause: string, expectation: string): number {
   const eNums = extractNumbers(expectation);
   const cNums = extractNumbers(clause);
   for (const n of eNums) {
-    if (cNums.includes(n)) score += 4;
+    if (cNums.includes(n)) score += 12;
   }
   return score;
 }
@@ -192,6 +193,8 @@ export function findBestClause(
   for (const p of pages) {
     // split into sentences / lines, keep each as candidate clause
     const candidates = p.text
+      .replace(/\bRs\./g, "Rs")
+      .replace(/\bNo\./g, "No")
       .split(/(?<=[.!?])\s+|\n+/)
       .map((s) => s.trim())
       .filter((s) => s.length > 12);
@@ -278,10 +281,11 @@ export function checkExpectation(
   const category = detectCategory(expectation);
   const hit = findBestClause(pages, expectation);
   const hasText = pages.some((p) => p.text.trim().length > 40);
+  const pageText = hit ? (pages.find((pg) => pg.page === hit.page)?.text ?? hit.text) : "";
   const { status, explanation, needsReconfirm } = decideStatus({
     hit,
     expectation,
-    clauseText: hit?.text ?? null,
+    clauseText: pageText || hit?.text || null,
     pagesEmpty: !hasText,
   });
 
@@ -296,7 +300,7 @@ export function checkExpectation(
     spokenNumbers: extractNumbers(expectation),
     clauseNumbers: hit ? extractNumbers(hit.text) : [],
     negationSpoken: detectNegation(expectation),
-    negationClause: hit ? detectNegation(hit.text) : false,
+    negationClause: hit ? detectNegation(pageText) : false,
     needsReconfirm,
   };
 }

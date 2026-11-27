@@ -3,31 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --ink: #1c1917;
+  --paper: #faf7f0;
+  --line: #e7e0d1;
+  --accent: #0f766e;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+.lang-hi { font-family: "Noto Sans Devanagari", Inter, system-ui, sans-serif; }
+.lang-kn { font-family: "Noto Sans Kannada", Inter, system-ui, sans-serif; }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: .55; }
+  100% { transform: scale(1.55); opacity: 0; }
 }
+.mic-pulse { animation: pulse-ring 1.4s cubic-bezier(.2,.6,.3,1) infinite; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px);} to { opacity:1; transform:none; } }
+.rise { animation: rise .45s ease both; }
+
+mark { background: #fde68a; color: inherit; padding: 0 2px; border-radius: 3px; }
+::selection { background: #ccede8; }
